@@ -2,9 +2,10 @@ const express = require("express");
 const vehicleController = require("../Controllers/vehicleController");
 const router = express.Router();
 const authMiddleware = require("../middlewares/Auth");
+const requireRole = require("../middlewares/requireRole");
 const vehicleService = require("../Services/vehicleService");
 
-router.post("/add", authMiddleware, async (req, res, next) => {
+router.post("/add", authMiddleware, requireRole("admin"), async (req, res, next) => {
   try {
     const {
       Name,
@@ -43,7 +44,7 @@ router.post("/add", authMiddleware, async (req, res, next) => {
   }
 });
 
-router.get("/get", authMiddleware, async (req, res, next) => {
+router.get("/get", authMiddleware, requireRole("admin", "user"), async (req, res, next) => {
   try {
     const { id } = req.query;
     let newData;
@@ -67,7 +68,7 @@ router.get("/get", authMiddleware, async (req, res, next) => {
   }
 });
 
-router.put("/update", authMiddleware, async (req, res, next) => {
+router.put("/update", authMiddleware, requireRole("admin"), async (req, res, next) => {
   try {
     const { id } = req.query;
     const {
@@ -108,7 +109,7 @@ router.put("/update", authMiddleware, async (req, res, next) => {
   }
 });
 
-router.delete("/delete", authMiddleware, async (req, res, next) => {
+router.delete("/delete", authMiddleware, requireRole("admin"), async (req, res, next) => {
   try {
     const { id } = req.query;
     const newData = await vehicleController.deleteVehicle(id);
@@ -125,7 +126,7 @@ router.delete("/delete", authMiddleware, async (req, res, next) => {
   }
 });
 
-router.get("/getAvailable", authMiddleware, async (req, res) => {
+router.get("/getAvailable", authMiddleware, requireRole("admin", "user"), async (req, res) => {
   try {
     const newData = await vehicleService.getAvailableVehicles();
     res.json({ data: newData });

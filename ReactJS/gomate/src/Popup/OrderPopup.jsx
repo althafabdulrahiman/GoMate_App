@@ -1,4 +1,7 @@
 // import { useEffect, useState } from "react";
+import { ClipboardCheck } from "react-bootstrap-icons";
+import DetailModal from "../components/common/DetailModal";
+import StatusBadge from "../components/common/StatusBadge";
 
 // const OrderPopup = ({ orderId, setIsPopup, token }) => {
 //   const [order, setOrder] = useState({});
@@ -25,7 +28,7 @@
 //         left: 0,
 //         width: "100%",
 //         height: "100%",
-//         backgroundColor: "rgba(0,0,0,0.4)",
+//         backgroundColor: "rgba(0,0,0,0.65)",
 //         display: "flex",
 //         justifyContent: "center",
 //         alignItems: "center",
@@ -99,110 +102,49 @@ const OrderPopup = ({ orderId, setIsPopup, token }) => {
     fetchCurrentOrder();
   }, [orderId, token]);
 
+  const formatDate = (value) =>
+    value
+      ? new Date(value).toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        })
+      : "";
+
   return (
-    <div
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100%",
-        height: "100%",
-        backgroundColor: "rgba(0,0,0,0.4)",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        zIndex: 9999,
-        padding: "20px",
-      }}
-    >
-      <div
-        style={{
-          backgroundColor: "#fff",
-          padding: "25px",
-          borderRadius: "12px",
-          boxShadow: "0px 6px 20px rgba(0,0,0,0.3)",
-          width: "350px",
-          maxWidth: "90%",
-          fontFamily: "Arial, sans-serif",
-          position: "relative",
-        }}
-      >
-        {/* Close Button */}
-        <button
-          onClick={() => setIsPopup(false)}
-          style={{
-            position: "absolute",
-            top: "10px",
-            right: "10px",
-            background: "none",
-            border: "none",
-            fontSize: "20px",
-            fontWeight: "bold",
-            cursor: "pointer",
-            color: "#888",
-          }}
-        >
-          ×
-        </button>
-
-        {/* Title */}
-        <h2 style={{ marginBottom: "15px", color: "#333" }}>Order Details</h2>
-
-        {/* Order Info */}
-        <div style={{ textAlign: "left", fontSize: "14px", lineHeight: "1.6" , color:"black"}}>
-          <p>
-            <strong>Start Location:</strong> {order.StartLocation}
-          </p>
-          <p>
-            <strong>Drop Location:</strong> {order.DropLocation}
-          </p>
-          <p>
-            <strong>Distance:</strong> {order.Distance} km
-          </p>
-          <p>
-            <strong>Start Date:</strong> {order.StartDate}
-          </p>
-          <p>
-            <strong>End Date:</strong> {order.EndDate}
-          </p>
-          <p>
-            <strong>Purpose:</strong> {order.Purpose}
-          </p>
-          <p>
-            <strong>Service Type:</strong> {order.ServiceType}
-          </p>
-          {order.GoodsWeight > 0 && (
-            <p>
-              <strong>Goods Weight:</strong> {order.GoodsWeight} ton
-            </p>
-          )}
-          {order.PassengersCount > 0 && (
-            <p>
-              <strong>Passengers Count:</strong> {order.PassengersCount}
-            </p>
-          )}
-        </div>
-
-        {/* Footer Buttons */}
-        <div style={{ textAlign: "center", marginTop: "20px" }}>
-          <button
-            onClick={() => setIsPopup(false)}
-            style={{
-              backgroundColor: "#ff4d4f",
-              color: "#fff",
-              border: "none",
-              padding: "10px 15px",
-              borderRadius: "6px",
-              cursor: "pointer",
-              fontWeight: "bold",
-              fontSize: "14px",
-            }}
-          >
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
+    <DetailModal
+      title={
+        order.StartLocation && order.DropLocation
+          ? `${order.StartLocation} → ${order.DropLocation}`
+          : "Order"
+      }
+      subtitle="Order details"
+      icon={<ClipboardCheck size={16} />}
+      badge={order.Status && <StatusBadge status={order.Status} />}
+      onClose={() => setIsPopup(false)}
+      items={[
+        { label: "Start Location", value: order.StartLocation },
+        { label: "Drop Location", value: order.DropLocation },
+        { label: "Start Date", value: formatDate(order.StartDate) },
+        { label: "End Date", value: formatDate(order.EndDate) },
+        { label: "Service Type", value: order.ServiceType },
+        {
+          label: "Distance",
+          value: order.Distance != null ? `${order.Distance} km` : "",
+        },
+        {
+          label: "Passengers",
+          value: order.PassengersCount,
+          hidden: !(order.PassengersCount > 0),
+        },
+        {
+          label: "Goods Weight",
+          value: `${order.GoodsWeight} t`,
+          hidden: !(order.GoodsWeight > 0),
+        },
+        { label: "Purpose", value: order.Purpose, full: true },
+      ]}
+    />
   );
 };
 

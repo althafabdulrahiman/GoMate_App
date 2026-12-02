@@ -1,16 +1,25 @@
-import { useContext, useEffect, useState } from "react";
-import { LoginContext } from "../../context/UserContext";
+import { Truck } from "react-bootstrap-icons";
 import VehicleLogoData from "./VehicleLogoData";
 
-const VehicleLogo = ({ vehicles, setVehicles }) => {
+const VehicleLogo = ({ vehicles }) => {
+  const activeVehicles = vehicles.filter(
+    (vehicle) => vehicle.Status === "Active"
+  );
+
+  if (activeVehicles.length === 0) {
+    return (
+      <div className="gm-empty">
+        <Truck size={26} />
+        No available vehicles
+      </div>
+    );
+  }
+
   return (
-    <div style={{ display: "flex", gap: "3px", flexWrap: "wrap" }}>
-      {vehicles.map(
-        (vehicle) =>
-          vehicle.Status === "Active" && (
-            <VehicleLogoData key={vehicle._id} vehicle={vehicle} />
-          )
-      )}
+    <div className="gm-resource-list">
+      {activeVehicles.map((vehicle) => (
+        <VehicleLogoData key={vehicle._id} vehicle={vehicle} />
+      ))}
     </div>
   );
 };

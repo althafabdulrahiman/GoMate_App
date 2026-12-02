@@ -4,6 +4,12 @@
  * Module dependencies.
  */
 
+// Load settings from ExpressJS/.env before anything else reads them
+require("dotenv").config({
+  path: require("path").join(__dirname, "..", ".env"),
+  quiet: true,
+});
+
 var app = require("../app");
 var debug = require("debug")("expressjs:server");
 var http = require("http");

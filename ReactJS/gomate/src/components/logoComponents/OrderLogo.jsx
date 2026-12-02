@@ -12,18 +12,7 @@ const OrderLogo = ({
 }) => {
   
   return (
-    <div
-      style={{
-        display: "flex",
-        flexWrap: "wrap",
-        gap: "25px",
-        margin: "30px",
-        alignItems: "flex-start",
-        maxHeight: "530px", // limit the height of the container
-        overflowY: "auto", // enable vertical scroll
-        paddingRight: "10px", // keeps them aligned from top
-      }}
-    >
+    <div className="gm-orders-grid">
       {sortedOrders.map(
         (order) =>
           order.Status === "Active" && (

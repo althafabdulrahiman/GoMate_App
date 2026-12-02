@@ -49,36 +49,48 @@ const AddVehicle = () => {
   };
 
   return (
-    <div className="container mt-4">
-      <div className="p-2">
-        <h6 className="text-warning fw-bold mb-2"> Add Vehicle</h6>
-        <form onSubmit={handleSubmit}>
-          <input
-            className="form-control form-control-sm mb-2"
+    <div>
+      <div className="p-4 gm-card gm-form-card">
+        <div className="gm-form-header">
+          <h5>Add Vehicle</h5>
+          <p>Register a new vehicle in your fleet.</p>
+        </div>
+        <form className="gm-form-grid" onSubmit={handleSubmit}>
+          <div className="gm-field">
+            <label className="gm-label">Name</label>
+            <input
+            className="form-control"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Name"
             required
           />
+          </div>
 
-          <input
-            className="form-control form-control-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">Model</label>
+            <input
+            className="form-control"
             type="number"
             value={model}
             onChange={(e) => setModel(e.target.value)}
             placeholder="Model"
             required
           />
+          </div>
 
-          <input
-            className="form-control form-control-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">Registration Number</label>
+            <input
+            className="form-control"
             type="text"
             value={registrationNumber}
             onChange={(e) => setRegistrationNumber(e.target.value)}
             placeholder="Reg. Number"
             required
           />
+          </div>
 
           {/* <input
           className="form-control form-control-sm mb-2"
@@ -88,8 +100,10 @@ const AddVehicle = () => {
           placeholder="Type"
           required
         /> */}
-          <select
-            className="form-select form-select-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">Type</label>
+            <select
+            className="form-select"
             value={type}
             onChange={(e) => setType(e.target.value)}
             required
@@ -104,6 +118,7 @@ const AddVehicle = () => {
             <option value="Bus">Bus</option>
             <option value="truck">truck</option>
           </select>
+          </div>
 
           {/* <input
             className="form-control form-control-sm mb-2"
@@ -114,11 +129,13 @@ const AddVehicle = () => {
             required
           /> */}
 
-          <select 
+          <div className="gm-field">
+            <label className="gm-label">Purpose</label>
+            <select 
           value={purpose}
           onChange={(e)=>setPurpose(e.target.value)}
           required
-            className="form-select form-select-sm mb-2"
+            className="form-select"
           >
             <option value="" disabled>Select Purpose</option>
             <option value="Passenger">Passenger</option>
@@ -126,36 +143,48 @@ const AddVehicle = () => {
             <option value="PassengerWithgoods">PassengerWithGoods</option>
 
             </select>
-            {(purpose === "Passenger" || purpose === "PassengerWithgoods") && (<input
-            className="form-control form-control-sm mb-2"
+          </div>
+            {(purpose === "Passenger" || purpose === "PassengerWithgoods") && (<div className="gm-field">
+            <label className="gm-label">Passenger Capacity</label>
+            <input
+            className="form-control"
             type="number"
             value={passengerCapacity ?? ""}
             onChange={(e) => setPassengerCapacity(e.target.value)}
             placeholder="Passenger Cap."
             required
-          />)
+          />
+          </div>)
  }
-{(purpose === "Goods" || purpose === "PassengerWithgoods") &&( <input
-            className="form-control form-control-sm mb-2"
+{(purpose === "Goods" || purpose === "PassengerWithgoods") &&( <div className="gm-field">
+            <label className="gm-label">Goods Capacity (t)</label>
+            <input
+            className="form-control"
             type="number"
             value={goodsCapacity ?? ""}
             onChange={(e) => setGoodsCapacity(e.target.value)}
             placeholder="Goods Cap."
             required
-          /> )}          
+          />
+          </div> )}          
           
 
-          <input
-            className="form-control form-control-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">Rate per Km</label>
+            <input
+            className="form-control"
             type="number"
             value={perKilometerRate}
             onChange={(e) => setPerKilometerRate(e.target.value)}
             placeholder="Rate / Km"
             required
           />
+          </div>
 
-          <select
-            className="form-select form-select-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">Status</label>
+            <select
+            className="form-select"
             value={status}
             onChange={(e) => setStatus(e.target.value)}
             required
@@ -166,14 +195,24 @@ const AddVehicle = () => {
             <option value="Active">Active</option>
             <option value="Inactive">Inactive</option>
           </select>
+          </div>
 
-          <button
-            className="btn btn-sm btn-warning w-100 fw-bold"
+          <div className="gm-form-actions">
+            <button
+              type="button"
+              className="gm-btn-outline"
+              onClick={() => window.history.back()}
+            >
+              Cancel
+            </button>
+            <button
+            className="btn gm-btn-gold px-4"
             // onClick={handleSubmit}
             type="submit"
           >
             Save
           </button>
+          </div>
         </form>
       </div>
     </div>

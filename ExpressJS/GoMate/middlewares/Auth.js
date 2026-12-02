@@ -13,6 +13,8 @@ function authMiddleware(req, res, next) {
     if (err) return res.status(403).json({ message: "Invalid token" });
 
     req.userId = decoded.id; // store user id for later use
+    req.role = decoded.role; // "admin" | "user" | "driver"
+    req.driverId = decoded.driverId || null; // set for driver logins
     next();
   });
 }

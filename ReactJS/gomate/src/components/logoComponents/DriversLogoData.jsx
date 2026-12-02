@@ -5,6 +5,7 @@
 //   };
 
 import { useState } from "react";
+import { GripVertical } from "react-bootstrap-icons";
 import DriverPopup from "../../Popup/DriverPopup";
 
 //   return (
@@ -37,24 +38,34 @@ const DriverLogoData = ({ driver, setDrivers }) => {
     setIsPopup(true);
   };
 
+  const initials = (driver.Name || "?")
+    .split(" ")
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
   return (
-    <div
-      draggable
-      onDragStart={handleDragStart}
-      style={{
-        backgroundColor: "#90EE90",
-        padding: "1px",
-        margin: "1px",
-        border: "1px solid #000",
-        borderRadius: "5px",
-        cursor: "pointer",
-      }}
-    >
-      <h4 style={{ fontSize: "10px" }} onClick={handleSubmit}>
-        🧑 {driver.Name}
-      </h4>
+    <>
+      <div
+        draggable
+        onDragStart={handleDragStart}
+        className="gm-resource"
+        title={`${driver.Name} · ${driver.License || "—"} · ${
+          driver.PerDayRate ?? 0
+        }/day\nDrag onto an order to assign`}
+      >
+        <div className="gm-avatar">{initials}</div>
+        <div className="gm-resource-body" onClick={handleSubmit}>
+          <span className="gm-resource-name">{driver.Name}</span>
+          {driver.License && (
+            <span className="gm-resource-meta">{driver.License}</span>
+          )}
+        </div>
+        <GripVertical className="gm-grip" size={13} />
+      </div>
       {isPopup && <DriverPopup driverId={driverId} setIsPopup={setIsPopup} />}
-    </div>
+    </>
   );
 };
 

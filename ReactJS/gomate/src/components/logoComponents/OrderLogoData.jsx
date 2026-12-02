@@ -261,7 +261,25 @@ import { PencilSquare, Trash } from "react-bootstrap-icons";
 import { useContext, useEffect, useState } from "react";
 import { LoginContext } from "../../context/UserContext";
 import OrderPopup from "../../Popup/OrderPopup";
-import { InfoCircle } from "react-bootstrap-icons"; // for info icon
+import {
+  InfoCircle,
+  GeoAltFill,
+  Calendar3,
+  SignpostSplit,
+  PersonFill,
+  CarFrontFill,
+  XLg,
+  CheckCircleFill,
+  ExclamationCircleFill,
+} from "react-bootstrap-icons";
+
+const formatDate = (value) =>
+  value
+    ? new Date(value).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+      })
+    : "—";
 // import UseOrderHook from "../../CustomHooks/UseOrderHook";
 
 const OrderLogoData = ({
@@ -282,6 +300,7 @@ const OrderLogoData = ({
   const isPastOrder =updatedOrder && new Date(updatedOrder.EndDate).setHours(0, 0, 0, 0) < new Date().setHours(0, 0, 0, 0);
 
   const [isPopup, setIsPopup] = useState(false);
+  const [isDragOver, setIsDragOver] = useState(false);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -318,6 +337,7 @@ const OrderLogoData = ({
 
   const handleDrop = async (e) => {
     e.preventDefault();
+    setIsDragOver(false);
 
      if (isPastOrder) {
     alert("Cannot assign drivers/vehicles to past orders");
@@ -518,6 +538,10 @@ const OrderLogoData = ({
 
   const totalCost = (driverCost ?? 0) + (vehicleCost ?? 0);
 
+  const isAssigned = Boolean(
+    updatedOrder?.Driver?.Name && updatedOrder?.Vehicle?.Name
+  );
+
   useEffect(() => {
   if (!updatedOrder) return;
 
@@ -653,118 +677,117 @@ const OrderLogoData = ({
     //   )}
     // </div>
 
+    <>
     <div
-      onDragOver={(e) => e.preventDefault()}
-      onDrop={handleDrop}
-      style={{
-        // backgroundColor: "#FFD700",
-        backgroundColor:updatedOrder?.Driver?.Name && updatedOrder?.Vehicle?.Name ? "green" : "Red",
-        color:"white",
-        padding: "12px",
-        width: "250px",
-        height: "250px", // fixed height
-        overflowY: "auto", // scroll inside instead of expanding
-        borderRadius: "10px",
-        boxSizing: "border-box",
-        boxShadow: "0 2px 6px rgba(0,0,0,0.5)",
-        border: "4px solid gray",
-        flex: "0 0 calc(25% - 20px)",
+      onDragOver={(e) => {
+        e.preventDefault();
+        if (!isDragOver && !isPastOrder) setIsDragOver(true);
       }}
+      onDragLeave={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setIsDragOver(false);
+      }}
+      onDrop={handleDrop}
+      className={`gm-order-card${isAssigned ? " is-assigned" : ""}${
+        isPastOrder ? " is-past" : ""
+      }${isDragOver ? " is-dragover" : ""}`}
     >
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: "8px",
-          fontSize: "0.85rem",
-          flexWrap: "wrap",
-        }}
-      >
-        <h6 className="fw-bold mb-0">{order.StartLocation}</h6>
+      {/* Status + info */}
+      <div className="gm-order-top">
+        {isPastOrder ? (
+          <span className="gm-badge gm-badge-muted">Past</span>
+        ) : isAssigned ? (
+          <span className="gm-badge gm-badge-success">
+            <CheckCircleFill size={10} /> Assigned
+          </span>
+        ) : (
+          <span className="gm-badge gm-badge-danger">
+            <ExclamationCircleFill size={10} /> Pending
+          </span>
+        )}
+        <button
+          className="gm-icon-btn"
+          onClick={handleButton}
+          title="Order details"
+        >
+          <InfoCircle size={14} />
+        </button>
+      </div>
 
-        <h6 className="mb-0" style={{fontWeight:"bold",color:"#ffd700"}}>To</h6>
-
-        <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-          <h6 className="fw-bold mb-0">{order.DropLocation}</h6>
-          <button
-            style={{
-              backgroundColor: "gray",
-              color: "white",
-              border: "none",
-              borderRadius: "50%",
-              padding: "4px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-            onClick={handleButton}
-          >
-            <InfoCircle size={12} />
-          </button>
+      {/* Route */}
+      <div className="gm-route">
+        <div className="gm-route-stop">
+          <GeoAltFill size={14} className="gm-gold-text" />
+          <span title={order.StartLocation}>{order.StartLocation}</span>
+        </div>
+        <div className="gm-route-line" />
+        <div className="gm-route-stop">
+          <GeoAltFill size={14} style={{ color: "var(--gm-text-muted)" }} />
+          <span title={order.DropLocation}>{order.DropLocation}</span>
         </div>
       </div>
 
-      <hr
-        style={{
-          border: "none",
-          borderTop: "1px solid #888",
-          margin: "6px 0",
-        }}
-      />
+      {/* Dates + distance */}
+      <div className="gm-order-meta">
+        <span>
+          <Calendar3 size={11} />
+          {formatDate(updatedOrder?.StartDate ?? order.StartDate)} –{" "}
+          {formatDate(updatedOrder?.EndDate ?? order.EndDate)}
+        </span>
+        {(updatedOrder?.Distance ?? order.Distance) != null && (
+          <span>
+            <SignpostSplit size={11} />
+            {updatedOrder?.Distance ?? order.Distance} km
+          </span>
+        )}
+      </div>
 
-      <h6 className="mb-2" style={{ fontSize: "0.85rem" ,}}>
-        Driver:{" "}
-        {updatedOrder?.Driver?.Name || (
-          <span style={{ color: "#ffd700" }}>No driver assigned</span>
-        )}{" "}
+      {/* Driver slot */}
+      <div className={`gm-slot${updatedOrder?.Driver?.Name ? "" : " is-empty"}`}>
+        <PersonFill size={15} className="gm-slot-icon" />
+        <div className="gm-slot-value">
+          <div className="gm-slot-label">Driver</div>
+          <div>{updatedOrder?.Driver?.Name || "Drop a driver here"}</div>
+        </div>
         {updatedOrder?.Driver && (
           <button
             onClick={unassignDriver}
-            className="btn btn-outline-danger btn-sm"
-            style={{ padding: "2px 5px" ,backgroundColor:"#ffd700",color:"black"}}
+            className="gm-icon-btn gm-icon-btn-danger"
+            title="Unassign driver"
           >
-            <Trash size={14} />
+            <XLg size={10} />
           </button>
         )}
-      </h6>
+      </div>
 
-      <h6 className="mb-2" style={{ fontSize: "0.85rem" }}>
-        Vehicle:{" "}
-        {updatedOrder?.Vehicle?.Name || (
-          <span style={{ color: "#ffd700" }}>No vehicle assigned</span>
-        )}{" "}
+      {/* Vehicle slot */}
+      <div className={`gm-slot${updatedOrder?.Vehicle?.Name ? "" : " is-empty"}`}>
+        <CarFrontFill size={15} className="gm-slot-icon" />
+        <div className="gm-slot-value">
+          <div className="gm-slot-label">Vehicle</div>
+          <div>{updatedOrder?.Vehicle?.Name || "Drop a vehicle here"}</div>
+        </div>
         {updatedOrder?.Vehicle && (
           <button
             onClick={unassignVehicle}
-            className="btn btn-outline-danger btn-sm"
-            style={{ padding: "2px 5px",backgroundColor:"#ffd700",color:"black" }}
+            className="gm-icon-btn gm-icon-btn-danger"
+            title="Unassign vehicle"
           >
-            <Trash size={14} />
+            <XLg size={10} />
           </button>
         )}
-      </h6>
-
-      <div style={{ fontSize: "0.8rem", borderTop: "1px solid #3838362a" }}>
-        {/* Days: {diffDays} <br />
-        Overtime Hour: {overtimeHour} <br />
-        Driver Cost:
-        <span style={{ color: "#0066ffff", fontWeight: "500" }}>
-          {driverCost}
-        </span>
-        <br />
-        Vehicle Cost:
-        <span style={{ color: "#0066ffff", fontWeight: "500" }}>
-          {vehicleCost}
-        </span>
-        <br /> */}
-        Total Cost:{" "}
-        <span style={{ color: "#ffd700", fontWeight: "600" }}>{totalCost}</span>
       </div>
 
-      {isPopup && (
-        <OrderPopup orderId={orderId} setIsPopup={setIsPopup} token={token} />
-      )}
+      {/* Total */}
+      <div className="gm-order-total">
+        Total cost
+        <strong>{Number(totalCost || 0).toLocaleString()}</strong>
+      </div>
     </div>
+
+    {isPopup && (
+      <OrderPopup orderId={orderId} setIsPopup={setIsPopup} token={token} />
+    )}
+    </>
   );
 };
 

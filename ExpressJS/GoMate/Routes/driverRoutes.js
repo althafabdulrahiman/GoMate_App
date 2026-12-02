@@ -5,9 +5,11 @@ const driverService = require("../Services/driverService");
 const { validateDriver } = require("../validation/driverValidate");
 
 const authMiddleware = require("../middlewares/Auth");
+const requireRole = require("../middlewares/requireRole");
+const User = require("../Models/userModel");
 var router = express.Router();
 
-router.post("/add", authMiddleware, validateDriver, async (req, res, next) => {
+router.post("/add", authMiddleware, requireRole("admin"), validateDriver, async (req, res, next) => {
   try {
     const { Name, Mobile, PerDayRate, OvertimeRate, License, Status } =
       req.body;
@@ -34,7 +36,7 @@ router.post("/add", authMiddleware, validateDriver, async (req, res, next) => {
   }
 });
 
-router.get("/get", authMiddleware, async (req, res, next) => {
+router.get("/get", authMiddleware, requireRole("admin", "user"), async (req, res, next) => {
   try {
     const { id } = req.query;
     let newData;
@@ -58,7 +60,7 @@ router.get("/get", authMiddleware, async (req, res, next) => {
   }
 });
 
-router.put("/update", authMiddleware, async (req, res, next) => {
+router.put("/update", authMiddleware, requireRole("admin"), async (req, res, next) => {
   try {
     const { Name, Mobile, PerDayRate, OvertimeRate, License, Status } =
       req.body;
@@ -89,10 +91,12 @@ router.put("/update", authMiddleware, async (req, res, next) => {
   }
 });
 
-router.delete("/delete", authMiddleware, async (req, res, next) => {
+router.delete("/delete", authMiddleware, requireRole("admin"), async (req, res, next) => {
   try {
     const { id } = req.query;
     const newData = await driverController.deleteDriver(id);
+    // remove this driver's login too, so no orphaned account is left
+    await User.deleteMany({ role: "driver", driver: id });
 
     res.status(200).json({
       status: 200,
@@ -108,7 +112,7 @@ router.delete("/delete", authMiddleware, async (req, res, next) => {
   }
 });
 
-router.get("/getAvailable", authMiddleware, async (req, res) => {
+router.get("/getAvailable", authMiddleware, requireRole("admin", "user"), async (req, res) => {
   try {
     const data = await driverService.getAvailableDrivers();
     res.json({ data });

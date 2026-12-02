@@ -2,9 +2,12 @@ const express = require("express");
 const router = express.Router();
 const orderController = require("../Controllers/orderController");
 const authMiddleware = require("../middlewares/Auth");
+const requireRole = require("../middlewares/requireRole");
 const orderModel = require("../Models/orderModel");
+const driverModel = require("../Models/driverModel");
+const mongoose = require("mongoose");
 
-router.post("/add", authMiddleware, async (req, res, next) => {
+router.post("/add", authMiddleware, requireRole("admin", "user"), async (req, res, next) => {
   try {
     const {
       StartLocation,
@@ -45,7 +48,47 @@ router.post("/add", authMiddleware, async (req, res, next) => {
   }
 });
 
-router.get("/get", authMiddleware, async (req, res, next) => {
+// Driver app: the logged-in driver's own profile and assigned orders
+router.get("/my", authMiddleware, requireRole("driver"), async (req, res) => {
+  try {
+    if (!req.driverId) {
+      return res
+        .status(400)
+        .json({ status: 400, message: "This login is not linked to a driver" });
+    }
+
+    const driver = await driverModel.findById(req.driverId, {
+      Name: 1,
+      Mobile: 1,
+      License: 1,
+      Status: 1,
+    });
+
+    const orders = await orderModel.aggregate([
+      { $match: { Driver: new mongoose.Types.ObjectId(req.driverId) } },
+      {
+        $lookup: {
+          from: "vehicles",
+          localField: "Vehicle",
+          foreignField: "_id",
+          as: "Vehicle",
+        },
+      },
+      { $unwind: { path: "$Vehicle", preserveNullAndEmptyArrays: true } },
+      { $sort: { StartDate: 1 } },
+    ]);
+
+    res.status(200).json({
+      status: 200,
+      message: "data recieved",
+      data: { driver, orders },
+    });
+  } catch (error) {
+    res.status(400).json({ status: 400, message: "error occured" });
+  }
+});
+
+router.get("/get", authMiddleware, requireRole("admin", "user"), async (req, res, next) => {
   try {
     const { id } = req.query;
     let newData;
@@ -75,7 +118,7 @@ router.get("/get", authMiddleware, async (req, res, next) => {
   }
 });
 
-router.get("/getUpdatedOrder", authMiddleware, async (req, res, next) => {
+router.get("/getUpdatedOrder", authMiddleware, requireRole("admin", "user"), async (req, res, next) => {
   try {
     const { id } = req.query;
     const newData = await orderController.getUpdatedOrder(id);
@@ -93,7 +136,7 @@ router.get("/getUpdatedOrder", authMiddleware, async (req, res, next) => {
   }
 });
 
-router.patch("/updateOrder", authMiddleware, async (req, res) => {
+router.patch("/updateOrder", authMiddleware, requireRole("admin", "user"), async (req, res) => {
   try {
     const { id } = req.query;
     const { driverId, vehicleId } = req.body;
@@ -115,7 +158,7 @@ router.patch("/updateOrder", authMiddleware, async (req, res) => {
   }
 });
 
-router.put("/update", authMiddleware, async (req, res, next) => {
+router.put("/update", authMiddleware, requireRole("admin", "user"), async (req, res, next) => {
   try {
     const { id } = req.query;
     const {
@@ -158,7 +201,7 @@ router.put("/update", authMiddleware, async (req, res, next) => {
   }
 });
 
-router.delete("/delete", authMiddleware, async (req, res, next) => {
+router.delete("/delete", authMiddleware, requireRole("admin", "user"), async (req, res, next) => {
   try {
     const { id } = req.query;
     const newData = await orderController.deleteOrder(id);

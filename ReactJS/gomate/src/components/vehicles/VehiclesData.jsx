@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { LoginContext } from "../../context/UserContext";
-import { PencilSquare, Trash } from "react-bootstrap-icons";
+import { PencilSquare, Trash, CarFrontFill } from "react-bootstrap-icons";
+import StatusBadge from "../common/StatusBadge";
 import { useNavigate } from "react-router-dom";
 
 const VehiclesData = ({ vehicle, handleOnDelete }) => {
@@ -39,31 +40,58 @@ const VehiclesData = ({ vehicle, handleOnDelete }) => {
 
   return (
     <tr>
-      <td>{vehicle.Name}</td>
-      <td>{vehicle.Model}</td>
-      <td>{vehicle.RegistrationNumber}</td>
-      <td>{vehicle.Type}</td>
-      <td>{vehicle.Purpose}</td>
-      <td>{vehicle.PassengerCapacity ?? 0}</td>
-      <td>{vehicle.GoodsCapacity ?? 0}</td>
-
-      <td>{vehicle.PerKilometerRate}</td>
-      <td>{vehicle.Status}</td>
-
+      <td>
+        <div className="gm-cell-main">
+          <div className="gm-avatar gm-avatar-outline">
+            <CarFrontFill size={14} />
+          </div>
+          <div>
+            <div className="gm-cell-title">
+              {vehicle.Name}
+              {vehicle.Model && (
+                <span className="gm-muted fw-normal"> · {vehicle.Model}</span>
+              )}
+            </div>
+            <div className="gm-cell-sub">
+              {vehicle.RegistrationNumber || "—"}
+            </div>
+          </div>
+        </div>
+      </td>
+      <td>
+        {vehicle.Type ? (
+          <span className="gm-tag">{vehicle.Type}</span>
+        ) : (
+          <span className="gm-muted">—</span>
+        )}
+      </td>
+      <td>{vehicle.Purpose || <span className="gm-muted">—</span>}</td>
+      <td className="gm-num">{vehicle.PassengerCapacity ?? 0}</td>
+      <td className="gm-num">{vehicle.GoodsCapacity ?? 0}</td>
+      <td className="gm-num">
+        {Number(vehicle.PerKilometerRate ?? 0).toLocaleString()}
+      </td>
+      <td>
+        <StatusBadge status={vehicle.Status} />
+      </td>
       {isAdmin && (
-        <td>
-          <button
-            onClick={handleUpdate}
-            className="btn btn-outline-secondary btn-sm me-1"
-          >
-            <PencilSquare size={18} />
-          </button>
-          <button
-            onClick={handleRemove}
-            className="btn btn-outline-danger btn-sm"
-          >
-            <Trash size={18} />
-          </button>
+        <td className="gm-actions-col">
+          <div className="gm-row-actions">
+            <button
+              onClick={handleUpdate}
+              className="gm-action-btn"
+              title="Edit vehicle"
+            >
+              <PencilSquare size={14} />
+            </button>
+            <button
+              onClick={handleRemove}
+              className="gm-action-btn danger"
+              title="Delete vehicle"
+            >
+              <Trash size={14} />
+            </button>
+          </div>
         </td>
       )}
     </tr>

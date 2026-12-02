@@ -21,6 +21,7 @@
 // };
 
 import { useState } from "react";
+import { CarFrontFill, GripVertical } from "react-bootstrap-icons";
 import VehiclePopup from "../../Popup/VehiclePopup";
 
 // export default VehicleLogoData;
@@ -34,25 +35,30 @@ const VehicleLogoData = ({ vehicle }) => {
   };
 
   return (
-    <div
-      draggable
-      onDragStart={handleDragStart}
-      style={{
-        backgroundColor: "#ADD8E6",
-        padding: "1px",
-        margin: "1px",
-        border: "1px solid #000",
-        borderRadius: "5px",
-        cursor: "pointer",
-      }}
-    >
-      <h4 style={{ fontSize: "10px" }} onClick={() => setIsPopup(true)}>
-        🚗 {vehicle.Name}
-      </h4>
+    <>
+      <div
+        draggable
+        onDragStart={handleDragStart}
+        className="gm-resource"
+        title={`${vehicle.Name} · ${vehicle.RegistrationNumber || "—"} · ${
+          vehicle.PassengerCapacity ?? 0
+        } seats\nDrag onto an order to assign`}
+      >
+        <div className="gm-avatar gm-avatar-outline">
+          <CarFrontFill size={12} />
+        </div>
+        <div className="gm-resource-body" onClick={() => setIsPopup(true)}>
+          <span className="gm-resource-name">{vehicle.Name}</span>
+          {vehicle.Type && (
+            <span className="gm-resource-meta">{vehicle.Type}</span>
+          )}
+        </div>
+        <GripVertical className="gm-grip" size={13} />
+      </div>
       {isPopup && (
         <VehiclePopup vehicleId={vehicleId} setIsPopup={setIsPopup} />
       )}
-    </div>
+    </>
   );
 };
 

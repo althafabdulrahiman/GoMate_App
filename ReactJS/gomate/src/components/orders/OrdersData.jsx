@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { LoginContext } from "../../context/UserContext";
-import { PencilSquare, Trash } from "react-bootstrap-icons";
+import { PencilSquare, Trash, ArrowRight } from "react-bootstrap-icons";
+import StatusBadge from "../common/StatusBadge";
 import { useNavigate } from "react-router-dom";
 
 const OrdersData = ({ order, handleOnDelete }) => {
@@ -37,34 +38,64 @@ const OrdersData = ({ order, handleOnDelete }) => {
     navigate("/updateOrder", { state: { id: order._id } });
   };
 
+  const formatDate = (value) =>
+    value
+      ? new Date(value).toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        })
+      : "—";
+
   return (
     <tr>
-      <td>{order.StartLocation}</td>
-      <td>{order.DropLocation}</td>
-      <td>{order.StartDate?.split("T")[0]}</td>
-      <td>{order.EndDate?.split("T")[0]}</td>
-      <td>{order.ServiceType}</td>
-      <td>{order.PassengersCount}</td>
-      <td>{order.GoodsWeight}</td>
-      <td>{order.Distance}</td>
-      <td>{order.Purpose}</td>
-      <td>{order.Status}</td>
-
       <td>
-        <button
-          onClick={handleUpdate}
-          className="btn btn-outline-secondary btn-sm me-1"
-        >
-          <PencilSquare size={14} />
-        </button>
+        <span className="gm-route-cell">
+          {order.StartLocation || "—"}
+          <ArrowRight size={12} />
+          {order.DropLocation || "—"}
+        </span>
       </td>
       <td>
-        <button
-          onClick={handleRemove}
-          className="btn btn-outline-danger btn-sm"
-        >
-          <Trash size={14} />
-        </button>
+        <div className="gm-cell-title" style={{ fontWeight: 500 }}>
+          {formatDate(order.StartDate)}
+        </div>
+        <div className="gm-cell-sub">to {formatDate(order.EndDate)}</div>
+      </td>
+      <td>
+        {order.ServiceType ? (
+          <span className="gm-tag">{order.ServiceType}</span>
+        ) : (
+          <span className="gm-muted">—</span>
+        )}
+      </td>
+      <td className="gm-num">{order.PassengersCount ?? 0}</td>
+      <td className="gm-num">{order.GoodsWeight ?? 0}</td>
+      <td className="gm-num">
+        {Number(order.Distance ?? 0).toLocaleString()}
+        <span className="gm-muted"> km</span>
+      </td>
+      <td>{order.Purpose || <span className="gm-muted">—</span>}</td>
+      <td>
+        <StatusBadge status={order.Status} />
+      </td>
+      <td className="gm-actions-col">
+        <div className="gm-row-actions">
+          <button
+            onClick={handleUpdate}
+            className="gm-action-btn"
+            title="Edit order"
+          >
+            <PencilSquare size={14} />
+          </button>
+          <button
+            onClick={handleRemove}
+            className="gm-action-btn danger"
+            title="Delete order"
+          >
+            <Trash size={14} />
+          </button>
+        </div>
       </td>
     </tr>
   );

@@ -86,7 +86,7 @@
 //             border: "4px solid gray",
 //           }}
 //         >
-//           <h6>Drivers</h6>
+//           <h6 className="gm-card-title">Drivers</h6>
 //           <div style={{ flex: 1 }}>
 //             <DriverLogo drivers={drivers} setDrivers={setDrivers} />
 //           </div>
@@ -108,7 +108,7 @@
 //             border: "4px solid gray",
 //           }}
 //         >
-//           <h6>Vehicles</h6>
+//           <h6 className="gm-card-title">Vehicles</h6>
 //           <div style={{ flex: 1 }}>
 //             <VehicleLogo vehicles={vehicles} setVehicles={setVehicles} />
 //           </div>
@@ -137,6 +137,12 @@ import { useState, useEffect, useContext,useRef } from "react";
 import { LoginContext } from "../context/UserContext";
 
 
+import {
+  PersonBadge,
+  Truck,
+  ClipboardCheck,
+  Inbox,
+} from "react-bootstrap-icons";
 import { DateRange } from "react-date-range";
 import "react-date-range/dist/styles.css"; // main css
 import "react-date-range/dist/theme/default.css";
@@ -248,6 +254,11 @@ const endDate = dateRange[0].endDate.toISOString();
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const activeDriverCount = drivers.filter((d) => d.Status === "Active").length;
+  const activeVehicleCount = vehicles.filter((v) => v.Status === "Active").length;
+  const activeOrders = orders.filter((o) => o.Status === "Active");
+  const activeOrderCount = activeOrders.length;
+
   const sortedOrders=[...orders].sort((a,b)=>
   {const aHasAssigned=a.Driver && a.Vehicle;
     const bHasAssigned=b.Driver && b.Vehicle;
@@ -258,148 +269,108 @@ const endDate = dateRange[0].endDate.toISOString();
 
   return (
     <div>
-      {/* Top yellow bar */}
+      {/* Top gold accent bar */}
       <div
         style={{
-          height: "7px",
-          textAlign: "center",
-          color: "gray",
-          backgroundColor: "#FFD700",
+          height: "3px",
+          background: "var(--gm-gold-gradient)",
           boxShadow: "0 2px 6px rgba(0,0,0,0.5)",
+          zIndex: 1100,
           position: "fixed",
           top: 0,
           left: 0,
           right: 0,
         }}
       ></div>
- <div
-        style={{
-          display: "flex",
-          justifyContent: "flex-end",
-          margin: "20px 30px 0 0",
-          gap: "15px",
-          position: "relative",
-        }}
-      >
+      <div className="gm-home-toolbar">
         <button
+          className="gm-date-btn"
           onClick={() => setShowPicker(!showPicker)}
-          style={{
-            padding: "10px 15px",
-            borderRadius: "8px",
-            border: "3px solid gray",
-            background: "#faf5dcff",
-            cursor: "pointer",
-            fontWeight: "bold",
-          }}
         >
-          {`From : ${dateRange[0].startDate.toLocaleDateString("en-GB")}   To: ${dateRange[0].endDate.toLocaleDateString("en-GB")}`}
-
+          {`From: ${dateRange[0].startDate.toLocaleDateString("en-GB")}  To: ${dateRange[0].endDate.toLocaleDateString("en-GB")}`}
         </button>
 
         {showPicker && (
-          <div
-            ref={pickerRef}
-            style={{
-              position: "absolute",
-              top: "50px",
-              right: "0",
-              zIndex: 10,
-              background: "#fff",
-              borderRadius: "10px",
-              boxShadow: "0 4px 8px rgba(0,0,0,0.3)",
-            }}
-          >
+          <div ref={pickerRef} className="gm-date-popover">
             <DateRange
               editableDateInputs={true}
               onChange={(item) => setDateRange([item.selection])}
               moveRangeOnFirstSelection={false}
               ranges={dateRange}
+              rangeColors={["#d9b65d"]}
             />
           </div>
         )}
       </div>
 
-      
-      <div
-        style={{
-          display: "flex",
-          marginTop: "5px",
-          padding: "20px",
-          gap: "20px",
-          alignItems: "flex-start",
-        }}
-      >
+      <div className="gm-home-layout">
         {/* Left side: Drivers + Vehicles stacked */}
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            gap: "20px",
-            width: "280px",
-          }}
-        >
+        <div className="gm-home-side">
           {/* Drivers card */}
-          <div
-            style={{
-              backgroundColor: "#FFD700",
-              padding: "10px",
-              borderRadius: "10px",
-              height: "200px",
-              overflowY: "auto",
-              boxShadow: "0 2px 6px rgba(0,0,0,0.5)",
-              display: "flex",
-              flexDirection: "column",
-              border: "4px solid gray",
-            }}
-          >
-            <h6>Drivers</h6>
-            <div style={{ flex: 1 }}>
-              <DriverLogo drivers={drivers} setDrivers={setDrivers} />
+          <div className="gm-panel gm-panel-scroll">
+            <div className="gm-panel-header">
+              <div className="gm-panel-icon">
+                <PersonBadge size={16} />
+              </div>
+              <div className="gm-panel-heading">
+                <h6>Drivers</h6>
+                <small>Drag onto an order to assign</small>
+              </div>
+              <span className="gm-count">{activeDriverCount}</span>
             </div>
+            <DriverLogo drivers={drivers} setDrivers={setDrivers} />
           </div>
 
           {/* Vehicles card */}
-          <div
-            style={{
-              backgroundColor: "#FFD700",
-              padding: "10px",
-              borderRadius: "10px",
-              height: "200px",
-              overflowY: "auto",
-              boxShadow: "0 2px 6px rgba(0,0,0,0.5)",
-              display: "flex",
-              flexDirection: "column",
-              border: "4px solid gray",
-            }}
-          >
-            <h6>Vehicles</h6>
-            <div style={{ flex: 1 }}>
-              <VehicleLogo vehicles={vehicles} setVehicles={setVehicles} />
+          <div className="gm-panel gm-panel-scroll">
+            <div className="gm-panel-header">
+              <div className="gm-panel-icon">
+                <Truck size={16} />
+              </div>
+              <div className="gm-panel-heading">
+                <h6>Vehicles</h6>
+                <small>Drag onto an order to assign</small>
+              </div>
+              <span className="gm-count">{activeVehicleCount}</span>
             </div>
+            <VehicleLogo vehicles={vehicles} setVehicles={setVehicles} />
           </div>
         </div>
 
         {/* Right side: Orders */}
-        <div
-          style={{
-            flex: 1,
-            backgroundColor: "#fdf6e3",
-            // padding: "20px",
-            borderRadius: "10px",
-            minHeight: "420px",
-            boxShadow: "0 2px 6px rgba(0,0,0,0.5)",
-            border: "4px solid gray",
-          }}
-        >
-          {/* <h6 style={{ textAlign: "center", marginBottom: "0px" }}>Orders</h6> */}
-          {orders.length !== 0 ? (
-            <h6 style={{ textAlign: "center", marginBottom: "0px" }}>
-              Orders</h6>
+        <div className="gm-panel gm-orders-panel">
+          <div className="gm-panel-header">
+            <div className="gm-panel-icon">
+              <ClipboardCheck size={16} />
+            </div>
+            <div className="gm-panel-heading">
+              <h6>Orders</h6>
+              <small>
+                {activeOrderCount === 0
+                  ? "Nothing scheduled in this date range"
+                  : `${activeOrderCount} active ${activeOrderCount === 1 ? "order" : "orders"} in this date range`}
+              </small>
+            </div>
+            <div className="gm-legend">
+              <span>
+                <span className="gm-dot" style={{ background: "var(--gm-danger)" }} />
+                Pending
+              </span>
+              <span>
+                <span className="gm-dot" style={{ background: "var(--gm-success)" }} />
+                Assigned
+              </span>
+            </div>
+            <span className="gm-count">{activeOrderCount}</span>
+          </div>
+
+          {activeOrderCount === 0 ? (
+            <div className="gm-empty" style={{ minHeight: "320px" }}>
+              <Inbox size={36} />
+              <div>No orders for the selected date range</div>
+              <small>Pick another range with the date button above.</small>
+            </div>
           ) : (
-            <h6 style={{ textAlign: "center", marginBottom: "0px", color: "red" }}>
-              No orders available for the selected date range
-            </h6>
-          )}
           <OrderLogo
             sortedOrders={sortedOrders}
             setOrders={setOrders}
@@ -408,6 +379,7 @@ const endDate = dateRange[0].endDate.toISOString();
             vehicles={vehicles}
             setVehicles={setVehicles}
           />
+          )}
         </div>
       </div>
     </div>

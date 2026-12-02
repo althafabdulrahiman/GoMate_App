@@ -113,44 +113,59 @@ if (orderData.EndDate) {
     .split("T")[0];
 
   return (
-    <div className="p-2">
-      <h6 className="text-warning fw-bold mb-2"> Update Order</h6>
-      <form onSubmit={handleUpdate}>
-        <input
-          className="form-control form-control-sm mb-2"
+    <div className="p-4 gm-card gm-form-card">
+      <div className="gm-form-header">
+          <h5>Update Order</h5>
+          <p>Edit this order's details.</p>
+        </div>
+      <form className="gm-form-grid" onSubmit={handleUpdate}>
+        <div className="gm-field">
+            <label className="gm-label">Start Location</label>
+            <input
+          className="form-control"
           type="text"
           value={startLocation}
           onChange={(e) => setStartLocation(e.target.value)}
           placeholder="Start Location"
           required
         />
+          </div>
 
-        <input
-          className="form-control form-control-sm mb-2"
+        <div className="gm-field">
+            <label className="gm-label">Drop Location</label>
+            <input
+          className="form-control"
           type="text"
           value={dropLocation}
           onChange={(e) => setDropLocation(e.target.value)}
           placeholder="Drop Location"
           required
         />
+          </div>
 
-        <input
-          className="form-control form-control-sm mb-2"
+        <div className="gm-field">
+            <label className="gm-label">Start Date</label>
+            <input
+          className="form-control"
           type="date"
           value={startDate ?? ""}
           onChange={(e) => setStartDate(e.target.value)}
           placeholder="Start Date"
           min={minDate}
         />
+          </div>
 
-        <input
-          className="form-control form-control-sm mb-2"
+        <div className="gm-field">
+            <label className="gm-label">End Date</label>
+            <input
+          className="form-control"
           type="date"
           value={endDate ?? ""}
           onChange={(e) => setEndDate(e.target.value)}
           placeholder="End Date"
           min={startDate ? new Date(startDate).toISOString().split("T")[0] : minDate}
         />
+          </div>
 
         {/* <input
         className="form-control form-control-sm mb-2"
@@ -159,8 +174,10 @@ if (orderData.EndDate) {
         onChange={(e) => setServiceType(e.target.value)}
         placeholder="Service Type"
       /> */}
-        <select
-          className="form-select form-select-sm mb-2"
+        <div className="gm-field">
+            <label className="gm-label">Field</label>
+            <select
+          className="form-select"
           value={serviceType}
           onChange={(e) => setServiceType(e.target.value)}
           required
@@ -169,47 +186,62 @@ if (orderData.EndDate) {
           <option value="Goods">Goods</option>
           <option value="PassengerWithGoods">Passenger With Goods</option>
         </select>
+          </div>
         {(serviceType === "Passenger" ||
           serviceType === "PassengerWithGoods") && (
-          <input
-            className="form-control form-control-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">Passengers</label>
+            <input
+            className="form-control"
             type="number"
             value={passengersCount ?? ""}
             onChange={(e) => setPassengersCount(e.target.value)}
             placeholder="Passengers Count"
             required
           />
+          </div>
         )}
         {(serviceType === "Goods" || serviceType === "PassengerWithGoods") && (
-          <input
-            className="form-control form-control-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">Goods Weight</label>
+            <input
+            className="form-control"
             type="number"
             value={goodsWeight ?? ""}
             onChange={(e) => setGoodsWeight(e.target.value)}
             placeholder="Goods Weight"
             required
           />
+          </div>
         )}
-        <input
-          className="form-control form-control-sm mb-2"
+        <div className="gm-field">
+            <label className="gm-label">Distance</label>
+            <input
+          className="form-control"
           type="number"
           value={distance ?? ""}
           onChange={(e) => setDistance(e.target.value)}
           placeholder="Distance"
           required
         />
+          </div>
 
-        <input
-          className="form-control form-control-sm mb-2"
+        <div className="gm-field">
+            <label className="gm-label">Purpose</label>
+            <input
+          className="form-control"
           type="text"
           value={purpose}
           onChange={(e) => setPurpose(e.target.value)}
           placeholder="Purpose"
           required
         />
+          </div>
 
-        <select
-          className="form-select form-select-sm mb-2"
+        <div className="gm-field">
+            <label className="gm-label">Field</label>
+            <select
+          className="form-select"
           value={status}
           onChange={(e) => setStatus(e.target.value)}
           required
@@ -218,14 +250,24 @@ if (orderData.EndDate) {
           <option value="Active">Active</option>
           <option value="Inactive">Inactive</option>
         </select>
+          </div>
 
-        <button
-          className="btn btn-sm btn-warning w-100 fw-bold"
+        <div className="gm-form-actions">
+            <button
+              type="button"
+              className="gm-btn-outline"
+              onClick={() => window.history.back()}
+            >
+              Cancel
+            </button>
+            <button
+          className="btn gm-btn-gold px-4"
           // onClick={handleUpdate}
           type="submit"
         >
           Update
         </button>
+          </div>
       </form>
     </div>
   );

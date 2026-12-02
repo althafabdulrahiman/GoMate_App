@@ -2,10 +2,13 @@ import { useContext, useEffect, useState } from "react";
 import { LoginContext } from "../../context/UserContext";
 import { useNavigate } from "react-router-dom";
 import VehiclesData from "./VehiclesData";
+import TableToolbar from "../common/TableToolbar";
 
 const Vehicles = () => {
   const { token, isAdmin } = useContext(LoginContext);
   const [vehicles, setVehicles] = useState([]);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
 
   const navigate = useNavigate();
   useEffect(() => {
@@ -30,70 +33,91 @@ const Vehicles = () => {
     setVehicles((prev) => prev.filter((dr) => dr._id !== deletedId));
   };
 
-  return (
-    <div className="container mt-4">
-      <h1 style={{ textAlign: "center", marginBottom: "25px", color: "gray" }}>
-        Vehicles List
-      </h1>
-      {isAdmin && (
-        <div className="mb-3 text-end">
-          <button onClick={handleAdd} className="btn btn-warning">
-            Add Vehicle
-          </button>
-        </div>
-      )}
+  const statuses = [
+    "All",
+    ...new Set(vehicles.map((v) => v.Status).filter(Boolean)),
+  ];
 
-      <div className="table-responsive shadow rounded">
-        <table
-          className="table table-striped table-hover align-middle text-center small"
-          style={{ tableLayout: "fixed" }} // keeps columns fixed width
-        >
-          <thead>
-            <tr>
-              <th style={{ backgroundColor: "#FFD700", color: "black" }}>
-                Name
-              </th>
-              <th style={{ backgroundColor: "#FFD700", color: "black" }}>
-                Model
-              </th>
-              <th style={{ backgroundColor: "#FFD700", color: "black" }}>
-                Registration Number
-              </th>
-              <th style={{ backgroundColor: "#FFD700", color: "black" }}>
-                Type
-              </th>
-              <th style={{ backgroundColor: "#FFD700", color: "black" }}>
-                Purpose
-              </th>
-              <th style={{ backgroundColor: "#FFD700", color: "black" }}>
-                Passenger Capacity
-              </th>
-              <th style={{ backgroundColor: "#FFD700", color: "black" }}>
-                Goods Capacity (Tons)
-              </th>
-              <th style={{ backgroundColor: "#FFD700", color: "black" }}>
-                Per Kilometer Rate
-              </th>
-              <th style={{ backgroundColor: "#FFD700", color: "black" }}>
-                Status
-              </th>
-              {isAdmin && (
-                <th style={{ backgroundColor: "#FFD700", color: "black" }}>
-                  Actions
-                </th>
+  const query = search.trim().toLowerCase();
+  const filteredVehicles = vehicles.filter((v) => {
+    const matchesStatus = statusFilter === "All" || v.Status === statusFilter;
+    const matchesSearch =
+      !query ||
+      [v.Name, v.RegistrationNumber, v.Type, v.Model, v.Purpose]
+        .filter((x) => x != null)
+        .some((x) => String(x).toLowerCase().includes(query));
+    return matchesStatus && matchesSearch;
+  });
+
+  const columnCount = isAdmin ? 8 : 7;
+
+  return (
+    <div className="container gm-page">
+      <div className="gm-page-header">
+        <div>
+          <h1 className="gm-page-title">Vehicles</h1>
+          <p className="gm-page-subtitle">
+            Your fleet, capacities and per-kilometre rates
+          </p>
+        </div>
+        {isAdmin && (
+          <button onClick={handleAdd} className="btn btn-warning">
+            + Add Vehicle
+          </button>
+        )}
+      </div>
+
+      <div className="gm-table-card">
+        <TableToolbar
+          search={search}
+          onSearch={setSearch}
+          placeholder="Search by name, registration or type"
+          statuses={statuses}
+          status={statusFilter}
+          onStatus={setStatusFilter}
+        />
+
+        <div className="table-responsive">
+          <table className="gm-table">
+            <thead>
+              <tr>
+                <th>Vehicle</th>
+                <th>Type</th>
+                <th>Purpose</th>
+                <th className="gm-num">Passengers</th>
+                <th className="gm-num">Goods (t)</th>
+                <th className="gm-num">Rate / km</th>
+                <th>Status</th>
+                {isAdmin && <th className="gm-actions-col">Actions</th>}
+              </tr>
+            </thead>
+            <tbody>
+              {filteredVehicles.length === 0 ? (
+                <tr className="gm-table-empty">
+                  <td colSpan={columnCount}>
+                    {vehicles.length === 0
+                      ? "No vehicles yet."
+                      : "No vehicles match your search."}
+                  </td>
+                </tr>
+              ) : (
+                filteredVehicles.map((vehicle) => (
+                  <VehiclesData
+                    key={vehicle._id}
+                    vehicle={vehicle}
+                    handleOnDelete={handleOnDelete}
+                  />
+                ))
               )}
-            </tr>
-          </thead>
-          <tbody>
-            {vehicles.map((vehicle) => (
-              <VehiclesData
-                key={vehicle._id}
-                vehicle={vehicle}
-                handleOnDelete={handleOnDelete}
-              />
-            ))}
-          </tbody>
-        </table>
+            </tbody>
+          </table>
+        </div>
+
+        <div className="gm-table-footer">
+          <span>
+            Showing {filteredVehicles.length} of {vehicles.length} vehicles
+          </span>
+        </div>
       </div>
     </div>
   );

@@ -43,30 +43,41 @@ const AddDriver = () => {
   };
 
   return (
-    <div className="container mt-4">
-      <div className="p-2">
-        <h6 className="text-warning fw-bold mb-2"> Add Driver</h6>
-        <form onSubmit={handleSubmit}>
-          <input
-            className="form-control form-control-sm mb-2"
+    <div>
+      <div className="p-4 gm-card gm-form-card">
+        <div className="gm-form-header">
+          <h5>Add Driver</h5>
+          <p>Add a new driver to your team.</p>
+        </div>
+        <form className="gm-form-grid" onSubmit={handleSubmit}>
+          <div className="gm-field">
+            <label className="gm-label">Name</label>
+            <input
+            className="form-control"
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Name"
             required
           />
+          </div>
 
-          <input
-            className="form-control form-control-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">Mobile</label>
+            <input
+            className="form-control"
             type="number"
             value={mobile}
             onChange={(e) => setMobile(e.target.value)}
             placeholder="Mobile"
             required
           />
+          </div>
 
-          <select
-            className="form-select form-select-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">License Type</label>
+            <select
+            className="form-select"
             value={license}
             onChange={(e) => setLicence(e.target.value)}
             required
@@ -77,27 +88,36 @@ const AddDriver = () => {
             <option value="LMV">LMV</option>
             <option value="HMV">HMV</option>
           </select>
+          </div>
 
-          <input
-            className="form-control form-control-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">Per Day Rate</label>
+            <input
+            className="form-control"
             type="number"
             value={perDayRate}
             onChange={(e) => setPerDayRate(e.target.value)}
             placeholder="Per Day Rate"
             required
           />
+          </div>
 
-          <input
-            className="form-control form-control-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">Overtime Rate</label>
+            <input
+            className="form-control"
             type="number"
             value={overtimeRate}
             onChange={(e) => setOvertimeRate(e.target.value)}
             placeholder="Overtime Rate"
             required
           />
+          </div>
 
-          <select
-            className="form-select form-select-sm mb-2"
+          <div className="gm-field">
+            <label className="gm-label">Status</label>
+            <select
+            className="form-select"
             value={status}
             onChange={(e) => setStatus(e.target.value)}
             required
@@ -108,14 +128,24 @@ const AddDriver = () => {
             <option value="Active">Active</option>
             <option value="Inactive">Inactive</option>
           </select>
+          </div>
 
-          <button
-            className="btn btn-sm btn-warning w-100 fw-bold"
+          <div className="gm-form-actions">
+            <button
+              type="button"
+              className="gm-btn-outline"
+              onClick={() => window.history.back()}
+            >
+              Cancel
+            </button>
+            <button
+            className="btn gm-btn-gold px-4"
             // onClick={handleSubmit}
             type="submit"
           >
             Save
           </button>
+          </div>
         </form>
       </div>
     </div>

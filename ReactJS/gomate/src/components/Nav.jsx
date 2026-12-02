@@ -1,10 +1,12 @@
-import { Link } from "react-router-dom";
-import { Navbar, Container, Nav, Dropdown, Button } from "react-bootstrap";
+import { Link, NavLink } from "react-router-dom";
 import { useContext } from "react";
 import { LoginContext } from "../context/UserContext";
 
 const Header = () => {
-  const { setLoadData, setToken, setIsAdmin } = useContext(LoginContext);
+  const { logout, isDriver, isAdmin, username, role } = useContext(LoginContext);
+
+  const roleLabel =
+    role === "admin" ? "Admin" : role === "driver" ? "Driver" : "Staff";
 
 
   const handleLogout = (e) => {
@@ -25,9 +27,7 @@ const Header = () => {
     })
   );
 
-  setIsAdmin(false);
-  setLoadData(false);
-  setToken(" ");
+  logout();
 };
 
 
@@ -62,13 +62,12 @@ const Header = () => {
 
     // ---------------------------------------------------------------------------------------
     <nav
-      className="navbar navbar-expand-lg  shadow-sm sticky-top"
-      style={{ backgroundColor: "gray" }}
+      className="navbar navbar-expand-lg sticky-top gm-navbar"
+      data-bs-theme="dark"
     >
-      <div className="container">
+      <div className="container-fluid px-3 px-lg-4">
         <Link
-          className="navbar-brand fw-bold "
-          style={{ color: "#FFD700" }}
+          className="navbar-brand gm-brand"
           to="/"
         >
           <h1>GoMate</h1>
@@ -88,50 +87,67 @@ const Header = () => {
 
         <div className="collapse navbar-collapse" id="navbarNav">
           <ul className="navbar-nav ms-auto">
+            {isDriver ? (
+              <li className="nav-item">
+                <NavLink className="nav-link gm-nav-link" to="/" end>
+                  My Trips
+                </NavLink>
+              </li>
+            ) : (
+              <>
             <li className="nav-item">
-              <Link
-                className="nav-link fw-bold"
-                style={{ color: "#FFD700"}}
+              <NavLink
+                className="nav-link gm-nav-link"
                 to="/"
+                end
               >
                 Home
-              </Link>
+              </NavLink>
             </li>
             <li className="nav-item">
-              <Link
-                className="nav-link  fw-bold"
-                style={{ color: "#FFD700" }}
+              <NavLink
+                className="nav-link gm-nav-link"
                 to="/drivers"
               >
                 Drivers
-              </Link>
+              </NavLink>
             </li>
             <li className="nav-item">
-              <Link
-                className="nav-link  fw-bold"
-                style={{ color: "#FFD700" }}
+              <NavLink
+                className="nav-link gm-nav-link"
                 to="/vehicles"
               >
                 Vehicles
-              </Link>
+              </NavLink>
             </li>
             <li className="nav-item">
-              <Link
-                className="nav-link  fw-bold"
-                style={{ color: "#FFD700" }}
+              <NavLink
+                className="nav-link gm-nav-link"
                 to="/orders"
               >
                 Orders
-              </Link>
+              </NavLink>
+            </li>
+            {isAdmin && (
+              <li className="nav-item">
+                <NavLink className="nav-link gm-nav-link" to="/users">
+                  Users
+                </NavLink>
+              </li>
+            )}
+              </>
+            )}
+            <li className="nav-item gm-user-chip">
+              <span className="gm-user-name">{username}</span>
+              <span className={`gm-role-pill role-${role}`}>{roleLabel}</span>
             </li>
             <li className="nav-item">
               <Link
-                className="nav-link  "
-                style={{ color: "#000000ff" ,marginRight:"-65px"}}
+                className="nav-link"
                 to="/login"
                 onClick={handleLogout}
               >
-               <button style={{backgroundColor:"#052eb6ff",border:"none",borderRadius:"4px",padding:"5px",color:"white"}}>Logout</button> 
+               <button className="gm-btn-outline">Logout</button>
               </Link>
             </li>
           </ul>
