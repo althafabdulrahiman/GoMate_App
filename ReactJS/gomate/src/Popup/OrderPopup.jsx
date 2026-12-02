@@ -8,7 +8,7 @@ import StatusBadge from "../components/common/StatusBadge";
 
 //   useEffect(() => {
 //     const fetchCurrentOrder = async () => {
-//       const url = `http://localhost:3001/orders/get?id=${orderId}`;
+//       const url = `${API_URL}/orders/get?id=${orderId}`;
 //       const res = await fetch(url, {
 //         method: "GET",
 //         headers: { Authorization: `Bearer ${token}` },
@@ -83,13 +83,14 @@ import StatusBadge from "../components/common/StatusBadge";
 // export default OrderPopup;
 
 import { useEffect, useState } from "react";
+import { API_URL } from "../config";
 
 const OrderPopup = ({ orderId, setIsPopup, token }) => {
   const [order, setOrder] = useState({});
 
   useEffect(() => {
     const fetchCurrentOrder = async () => {
-      const url = `http://localhost:3001/orders/get?id=${orderId}`;
+      const url = `${API_URL}/orders/get?id=${orderId}`;
       const res = await fetch(url, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },

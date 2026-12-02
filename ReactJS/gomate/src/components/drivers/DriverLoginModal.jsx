@@ -1,6 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { KeyFill, XLg } from "react-bootstrap-icons";
 import { LoginContext } from "../../context/UserContext";
+import { API_URL } from "../../config";
 
 // Admin dialog: create a login (username + password) for a driver.
 const DriverLoginModal = ({ driver, onClose, onCreated }) => {
@@ -28,7 +29,7 @@ const DriverLoginModal = ({ driver, onClose, onCreated }) => {
     }
     setSaving(true);
     try {
-      const res = await fetch("http://localhost:3001/auth/driverAccount", {
+      const res = await fetch(`${API_URL}/auth/driverAccount`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

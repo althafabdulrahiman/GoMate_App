@@ -1,6 +1,7 @@
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useContext, useEffect, useState } from "react";
 import { LoginContext } from "../../context/UserContext";
+import { API_URL } from "../../config";
 
 const UpdateOrder = () => {
   const location = useLocation();
@@ -26,7 +27,7 @@ const UpdateOrder = () => {
   useEffect(() => {
     const fetchOrder = async () => {
       try {
-        const url = `http://localhost:3001/orders/get?id=${id}`;
+        const url = `${API_URL}/orders/get?id=${id}`;
         const res = await fetch(url, {
           method: "GET",
           headers: {
@@ -81,7 +82,7 @@ if (orderData.EndDate) {
 
   const handleUpdate = async (e) => {
     e.preventDefault();
-    const url = `http://localhost:3001/orders/update?id=${id}`;
+    const url = `${API_URL}/orders/update?id=${id}`;
     const res = await fetch(url, {
       method: "PUT",
       headers: {

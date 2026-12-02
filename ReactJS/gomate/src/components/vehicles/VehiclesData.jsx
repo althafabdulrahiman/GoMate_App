@@ -3,6 +3,7 @@ import { LoginContext } from "../../context/UserContext";
 import { PencilSquare, Trash, CarFrontFill } from "react-bootstrap-icons";
 import StatusBadge from "../common/StatusBadge";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 
 const VehiclesData = ({ vehicle, handleOnDelete }) => {
   const { token, isAdmin } = useContext(LoginContext);
@@ -17,7 +18,7 @@ const VehiclesData = ({ vehicle, handleOnDelete }) => {
         return;
       }
       console.log("vehicle Id:", vehicle._id);
-      const url = `http://localhost:3001/vehicles/delete?id=${vehicle._id}`;
+      const url = `${API_URL}/vehicles/delete?id=${vehicle._id}`;
       const res = await fetch(url, {
         method: "DELETE",
         headers: {

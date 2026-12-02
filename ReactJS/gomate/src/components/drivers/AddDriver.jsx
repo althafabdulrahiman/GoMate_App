@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { LoginContext } from "../../context/UserContext";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 
 const AddDriver = () => {
   const { token } = useContext(LoginContext);
@@ -16,7 +17,7 @@ const AddDriver = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const url = `http://localhost:3001/drivers/add`;
+      const url = `${API_URL}/drivers/add`;
       const res = await fetch(url, {
         method: "POST",
         headers: {

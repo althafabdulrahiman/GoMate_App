@@ -2,8 +2,9 @@ import { useContext, useEffect, useState } from "react";
 import { CheckLg, Envelope, Google, Trash, XLg } from "react-bootstrap-icons";
 import { LoginContext } from "../../context/UserContext";
 import TableToolbar from "../common/TableToolbar";
+import { API_URL } from "../../config";
 
-const API = "http://localhost:3001/auth/users";
+const API = `${API_URL}/auth/users`;
 
 // Admin page: approve new sign-ups, change roles, set emails, remove accounts.
 const Users = () => {

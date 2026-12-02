@@ -11,7 +11,7 @@
 //   useEffect(() => {
 //     try {
 //       const fetchData = async () => {
-//         const url = `http://localhost:3001/orders/getUpdatedOrder?id=${order._id}`;
+//         const url = `${API_URL}/orders/getUpdatedOrder?id=${order._id}`;
 //         const res = await fetch(url, {
 //           method: "GET",
 //           headers: {
@@ -39,7 +39,7 @@
 //       return;
 //     }
 
-//     const url = `http://localhost:3001/orders/updateOrder?id=${order._id}`;
+//     const url = `${API_URL}/orders/updateOrder?id=${order._id}`;
 //     const res = await fetch(url, {
 //       method: "PATCH",
 //       headers: {
@@ -56,7 +56,7 @@
 //     const data = await res.json();
 //     console.log("update Order:", data.data);
 
-//     const url1 = `http://localhost:3001/orders/getUpdatedOrder?id=${order._id}`;
+//     const url1 = `${API_URL}/orders/getUpdatedOrder?id=${order._id}`;
 //     const res1 = await fetch(url1, {
 //       method: "GET",
 //       headers: {
@@ -77,7 +77,7 @@
 //       alert("Please enter a valid vehicle ID");
 //       return;
 //     }
-//     const url = `http://localhost:3001/orders/updateOrder?id=${order._id}`;
+//     const url = `${API_URL}/orders/updateOrder?id=${order._id}`;
 //     const res = await fetch(url, {
 //       method: "PATCH",
 //       headers: {
@@ -93,7 +93,7 @@
 //     const data = await res.json();
 //     console.log("update Order:", data.data);
 
-//     const url1 = `http://localhost:3001/orders/getUpdatedOrder?id=${order._id}`;
+//     const url1 = `${API_URL}/orders/getUpdatedOrder?id=${order._id}`;
 //     const res1 = await fetch(url1, {
 //       method: "GET",
 //       headers: {
@@ -162,7 +162,7 @@
 //   useEffect(() => {
 //     const fetchData = async () => {
 //       try {
-//         const url = `http://localhost:3001/orders/getUpdatedOrder?id=${order._id}`;
+//         const url = `${API_URL}/orders/getUpdatedOrder?id=${order._id}`;
 //         const res = await fetch(url, {
 //           method: "GET",
 //           headers: {
@@ -192,7 +192,7 @@
 //     if (Object.keys(updatePayload).length === 0) return;
 
 //     try {
-//       const url = `http://localhost:3001/orders/updateOrder?id=${order._id}`;
+//       const url = `${API_URL}/orders/updateOrder?id=${order._id}`;
 //       const res = await fetch(url, {
 //         method: "PATCH",
 //         headers: {
@@ -206,7 +206,7 @@
 
 //       // Fetch updated order again
 //       const refreshedRes = await fetch(
-//         `http://localhost:3001/orders/getUpdatedOrder?id=${order._id}`,
+//         `${API_URL}/orders/getUpdatedOrder?id=${order._id}`,
 //         {
 //           method: "GET",
 //           headers: {
@@ -261,6 +261,7 @@ import { PencilSquare, Trash } from "react-bootstrap-icons";
 import { useContext, useEffect, useState } from "react";
 import { LoginContext } from "../../context/UserContext";
 import UseOrderHook from "../../CustomHooks/UseOrderHook";
+import { API_URL } from "../../config";
 
 const OrderLogoData = ({
   order,
@@ -294,7 +295,7 @@ const OrderLogoData = ({
       return;
     }
 
-    const url = `http://localhost:3001/drivers/get?id=${updatePayload.driverId}`;
+    const url = `${API_URL}/drivers/get?id=${updatePayload.driverId}`;
     const res = await fetch(url, {
       method: "GET",
       headers: { Authorization: `Bearer ${token}` },
@@ -314,7 +315,7 @@ const OrderLogoData = ({
     }
 
     try {
-      const url = `http://localhost:3001/orders/updateOrder?id=${order._id}`;
+      const url = `${API_URL}/orders/updateOrder?id=${order._id}`;
       const res = await fetch(url, {
         method: "PATCH",
         headers: {
@@ -327,7 +328,7 @@ const OrderLogoData = ({
       const result = await res.json();
 
       const refreshedRes = await fetch(
-        `http://localhost:3001/orders/getUpdatedOrder?id=${order._id}`,
+        `${API_URL}/orders/getUpdatedOrder?id=${order._id}`,
         {
           method: "GET",
           headers: {
@@ -361,7 +362,7 @@ const OrderLogoData = ({
     const driverToRestore = updatedOrder.Driver;
 
     try {
-      const url = `http://localhost:3001/orders/updateOrder?id=${order._id}`;
+      const url = `${API_URL}/orders/updateOrder?id=${order._id}`;
       const res = await fetch(url, {
         method: "PATCH",
         headers: {
@@ -376,7 +377,7 @@ const OrderLogoData = ({
       setDrivers((prev) => [...prev, driverToRestore]);
 
       const refreshedRes = await fetch(
-        `http://localhost:3001/orders/getUpdatedOrder?id=${order._id}`,
+        `${API_URL}/orders/getUpdatedOrder?id=${order._id}`,
         {
           method: "GET",
           headers: {
@@ -399,7 +400,7 @@ const OrderLogoData = ({
     const vehicleToRestore = updatedOrder.Vehicle;
 
     try {
-      const url = `http://localhost:3001/orders/updateOrder?id=${order._id}`;
+      const url = `${API_URL}/orders/updateOrder?id=${order._id}`;
       const res = await fetch(url, {
         method: "PATCH",
         headers: {
@@ -414,7 +415,7 @@ const OrderLogoData = ({
       setVehicles((prev) => [...prev, vehicleToRestore]);
 
       const refreshedRes = await fetch(
-        `http://localhost:3001/orders/getUpdatedOrder?id=${order._id}`,
+        `${API_URL}/orders/getUpdatedOrder?id=${order._id}`,
         {
           method: "GET",
           headers: {

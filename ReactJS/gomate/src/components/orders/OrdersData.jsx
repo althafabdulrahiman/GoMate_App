@@ -3,6 +3,7 @@ import { LoginContext } from "../../context/UserContext";
 import { PencilSquare, Trash, ArrowRight } from "react-bootstrap-icons";
 import StatusBadge from "../common/StatusBadge";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 
 const OrdersData = ({ order, handleOnDelete }) => {
   const { token } = useContext(LoginContext);
@@ -17,7 +18,7 @@ const OrdersData = ({ order, handleOnDelete }) => {
         return;
       }
       console.log("vehicle Id:", order._id);
-      const url = `http://localhost:3001/orders/delete?id=${order._id}`;
+      const url = `${API_URL}/orders/delete?id=${order._id}`;
       const res = await fetch(url, {
         method: "DELETE",
         headers: {

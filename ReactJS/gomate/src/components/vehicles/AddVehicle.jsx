@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { LoginContext } from "../../context/UserContext";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../config";
 
 const AddVehicle = () => {
   const { token } = useContext(LoginContext);
@@ -19,7 +20,7 @@ const AddVehicle = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      const url = `http://localhost:3001/vehicles/add`;
+      const url = `${API_URL}/vehicles/add`;
       const res = await fetch(url, {
         method: "POST",
         headers: {

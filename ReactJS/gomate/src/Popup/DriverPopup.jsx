@@ -4,6 +4,7 @@ import DetailModal from "../components/common/DetailModal";
 import StatusBadge from "../components/common/StatusBadge";
 import { LoginContext } from "../context/UserContext";
 import { useContext } from "react";
+import { API_URL } from "../config";
 
 const DriverPopup = ({ driverId, setIsPopup }) => {
   const [driver, setDriver] = useState({});
@@ -12,7 +13,7 @@ const DriverPopup = ({ driverId, setIsPopup }) => {
 
   useEffect(() => {
     const fetchCurrentOrder = async () => {
-      const url = `http://localhost:3001/drivers/get?id=${driverId}`;
+      const url = `${API_URL}/drivers/get?id=${driverId}`;
       const res = await fetch(url, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },

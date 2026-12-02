@@ -3,6 +3,7 @@ import { LoginContext } from "../../context/UserContext";
 import { useNavigate } from "react-router-dom";
 import DriversData from "./DriversData";
 import TableToolbar from "../common/TableToolbar";
+import { API_URL } from "../../config";
 
 const Drivers = () => {
   const { token, isAdmin } = useContext(LoginContext);
@@ -15,7 +16,7 @@ const Drivers = () => {
   const navigate = useNavigate();
   useEffect(() => {
     const fetchData = async () => {
-      const url = `http://localhost:3001/drivers/get`;
+      const url = `${API_URL}/drivers/get`;
       const res = await fetch(url, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },
@@ -31,7 +32,7 @@ const Drivers = () => {
     if (!isAdmin) return;
     const fetchAccounts = async () => {
       try {
-        const res = await fetch(`http://localhost:3001/auth/driverAccounts`, {
+        const res = await fetch(`${API_URL}/auth/driverAccounts`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (!res.ok) return;

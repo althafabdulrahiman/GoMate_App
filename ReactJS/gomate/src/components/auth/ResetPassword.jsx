@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ShieldLock } from "react-bootstrap-icons";
+import { API_URL } from "../../config";
 
 // Opened from the emailed link: /reset-password?token=...
 const ResetPassword = ({ onDone }) => {
@@ -21,7 +22,7 @@ const ResetPassword = ({ onDone }) => {
     setNotice(null);
     setLoading(true);
     try {
-      const res = await fetch("http://localhost:3001/auth/reset-password", {
+      const res = await fetch(`${API_URL}/auth/reset-password`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ token, password }),

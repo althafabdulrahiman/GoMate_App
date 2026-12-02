@@ -9,6 +9,7 @@ import {
   Inbox,
 } from "react-bootstrap-icons";
 import { LoginContext } from "../../context/UserContext";
+import { API_URL } from "../../config";
 
 const formatDate = (value) =>
   value
@@ -47,7 +48,7 @@ const DriverHome = () => {
   useEffect(() => {
     const fetchMyTrips = async () => {
       try {
-        const res = await fetch("http://localhost:3001/orders/my", {
+        const res = await fetch(`${API_URL}/orders/my`, {
           headers: { Authorization: `Bearer ${token}` },
         });
         if (res.status === 401 || res.status === 403) {

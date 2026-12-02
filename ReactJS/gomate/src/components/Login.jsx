@@ -2,8 +2,9 @@ import { useContext, useEffect, useState } from "react";
 import { PersonBadge, PersonGear, ArrowLeft } from "react-bootstrap-icons";
 import { LoginContext } from "../context/UserContext";
 import GoogleButton from "./auth/GoogleButton";
+import { API_URL } from "../config";
 
-const API = "http://localhost:3001/auth";
+const API = `${API_URL}/auth`;
 
 const postJson = async (path, body) => {
   const res = await fetch(`${API}${path}`, {

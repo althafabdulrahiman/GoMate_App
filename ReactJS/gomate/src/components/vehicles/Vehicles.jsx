@@ -3,6 +3,7 @@ import { LoginContext } from "../../context/UserContext";
 import { useNavigate } from "react-router-dom";
 import VehiclesData from "./VehiclesData";
 import TableToolbar from "../common/TableToolbar";
+import { API_URL } from "../../config";
 
 const Vehicles = () => {
   const { token, isAdmin } = useContext(LoginContext);
@@ -13,7 +14,7 @@ const Vehicles = () => {
   const navigate = useNavigate();
   useEffect(() => {
     const fetchData = async () => {
-      const url = `http://localhost:3001/vehicles/get`;
+      const url = `${API_URL}/vehicles/get`;
       const res = await fetch(url, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },

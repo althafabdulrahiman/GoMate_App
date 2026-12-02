@@ -4,6 +4,7 @@ import { PencilSquare, Trash, KeyFill, XLg } from "react-bootstrap-icons";
 import DriverLoginModal from "./DriverLoginModal";
 import { useNavigate } from "react-router-dom";
 import StatusBadge from "../common/StatusBadge";
+import { API_URL } from "../../config";
 
 const DriversData = ({ driver, handleOnDelete, account, onAccountChange }) => {
   const [showLoginModal, setShowLoginModal] = useState(false);
@@ -19,7 +20,7 @@ const DriversData = ({ driver, handleOnDelete, account, onAccountChange }) => {
         return;
       }
       console.log("driver Id:", driver._id);
-      const url = `http://localhost:3001/drivers/delete?id=${driver._id}`;
+      const url = `${API_URL}/drivers/delete?id=${driver._id}`;
       const res = await fetch(url, {
         method: "DELETE",
         headers: {
@@ -53,7 +54,7 @@ const DriversData = ({ driver, handleOnDelete, account, onAccountChange }) => {
       return;
     try {
       const res = await fetch(
-        `http://localhost:3001/auth/driverAccount?driverId=${driver._id}`,
+        `${API_URL}/auth/driverAccount?driverId=${driver._id}`,
         {
           method: "DELETE",
           headers: { Authorization: `Bearer ${token}` },

@@ -13,7 +13,7 @@
 
 //   useEffect(() => {
 //     const fetchDriverData = async () => {
-//       const url = `http://localhost:3001/drivers/getAvailable`;
+//       const url = `${API_URL}/drivers/getAvailable`;
 //       const res = await fetch(url, {
 //         method: "GET",
 //         headers: { Authorization: `Bearer ${token}` },
@@ -24,7 +24,7 @@
 //     };
 
 //     const fetchOrderData = async () => {
-//       const url = `http://localhost:3001/orders/get`;
+//       const url = `${API_URL}/orders/get`;
 //       const res = await fetch(url, {
 //         method: "GET",
 //         headers: { Authorization: `Bearer ${token}` },
@@ -35,7 +35,7 @@
 //     };
 
 //     const fetchVehicleData = async () => {
-//       const url = `http://localhost:3001/vehicles/getAvailable`;
+//       const url = `${API_URL}/vehicles/getAvailable`;
 //       const res = await fetch(url, {
 //         method: "GET",
 //         headers: { Authorization: `Bearer ${token}` },
@@ -146,6 +146,7 @@ import {
 import { DateRange } from "react-date-range";
 import "react-date-range/dist/styles.css"; // main css
 import "react-date-range/dist/theme/default.css";
+import { API_URL } from "../config";
 
 const Home = () => {
   const [drivers, setDrivers] = useState([]);
@@ -193,7 +194,7 @@ useEffect(() => {
 
   useEffect(() => {
     const fetchDriverData = async () => {
-      const url = `http://localhost:3001/drivers/getAvailable`;
+      const url = `${API_URL}/drivers/getAvailable`;
       const res = await fetch(url, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },
@@ -206,7 +207,7 @@ useEffect(() => {
 const startDate = dateRange[0].startDate.toISOString();
 const endDate = dateRange[0].endDate.toISOString();
 
-      const url = `http://localhost:3001/orders/get?StartDate=${startDate}&EndDate=${endDate}`;
+      const url = `${API_URL}/orders/get?StartDate=${startDate}&EndDate=${endDate}`;
       const res = await fetch(url, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },
@@ -217,7 +218,7 @@ const endDate = dateRange[0].endDate.toISOString();
     };
 
     const fetchAllOrders = async () => {
-      const url = `http://localhost:3001/orders/get`;
+      const url = `${API_URL}/orders/get`;
       const res = await fetch(url, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },
@@ -229,7 +230,7 @@ const endDate = dateRange[0].endDate.toISOString();
 
 
     const fetchVehicleData = async () => {
-      const url = `http://localhost:3001/vehicles/getAvailable`;
+      const url = `${API_URL}/vehicles/getAvailable`;
       const res = await fetch(url, {
         method: "GET",
         headers: { Authorization: `Bearer ${token}` },

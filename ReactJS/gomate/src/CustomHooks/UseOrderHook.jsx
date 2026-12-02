@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
+import { API_URL } from "../config";
 
 const UseOrderHook = (token, orderId) => {
-  const url = `http://localhost:3001/orders/get?id=${orderId}`;
+  const url = `${API_URL}/orders/get?id=${orderId}`;
 
   const [checkOrder, setCheckOrder] = useState([]);
 
