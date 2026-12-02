@@ -2,7 +2,6 @@ const mongoose = require("mongoose");
 const driverModel = require("../Models/driverModel");
 const orderModel = require("../Models/orderModel");
 
-mongoose.connect("mongodb://localhost/GoMate");
 
 const insert = async (
   Name,
